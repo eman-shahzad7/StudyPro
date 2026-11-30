@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block title %}Practice Quiz{% endblock %}
+{% block main %}
+<h2 class="fw-bold mb-3">Practice Quiz</h2>
+
+{% if mode == "select" %}
+    <div class="card p-4 shadow-sm col-md-6">
+        <form action="/quiz" method="post">
+            <label class="form-label fw-bold">Choose a Topic to Practice</label>
+            <select class="form-select mb-3" name="topic">
+                <option value="All">All Saved Topics</option>
+                {% for t in topics %}
+                    <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-primary w-100" type="submit">Start Quiz</button>
+        </form>
+    </div>
+
+{% elif mode == "take" %}
+    <form action="/quiz" method="post">
+        <input type="hidden" name="stage" value="grade">
+        <input type="hidden" name="topic" value="{{ topic }}">
+        <input type="hidden" name="total" value="{{ questions|length }}">
+        {% for q in questions %}
+            {% set idx = loop.index0 %}
+            <div class="card p-3 shadow-sm mb-3">
+                <p class="fw-bold mb-2">{{ loop.index }}. {{ q.front }}</p>
+                <input type="hidden" name="q_{{ idx }}" value="{{ q.front }}">
+                <input type="hidden" name="correct_{{ idx }}" value="{{ q.correct }}">
+                {% for opt in q.options %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="ans_{{ idx }}" value="{{ opt }}" id="q{{ idx}}_{{ loop.index }}" required>
+                        <label class="form-check-label" for="q{{ idx }}_{{ loop.index }}">{{ opt }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button class="btn btn-success btn-lg" type="submit">Submit Quiz</button>
+    </form>
+
+{% elif mode == "results" %}
+    <div class="alert alert-success">
+        <h4 class="fw-bold mb-0">You scored {{ score }} out of {{ total }}!</h4>
+    </div>
+    {% for r in review %}
+        <div class="card p-3 mb-2 border-{% if r.is_right %}success{% else %}danger{% endif %}">
+            <strong>{{ r.question }}</strong>
+            <div>Your answer: <span class="{% if r.is_right %}text-success{% else %}text-danger{% endif %}">{{ r.chosen }}</span></div>
+            {% if not r.is_right %}
+                <div class="text-success">Correct answer: {{ r.correct }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <a href="/quiz" class="btn btn-primary mt-3">Take Another Quiz</a>
+{% endif %}
+{% endblock %}

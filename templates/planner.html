@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}Study Planner{% endblock %}
+{% block main %}
+<h2 class="fw-bold mb-3">Personalized Study Planner</h2>
+
+<div class="card p-3 shadow-sm mb-4">
+    <form action="/planner" method="post" class="row g-2">
+        <input type="hidden" name="action" value="add">
+        <div class="col-md-3">
+            <input class="form-control" name="topic" placeholder="Subject / Topic" required>
+        </div>
+        <div class="col-md-5">
+            <input class="form-control" name="task" placeholder="Goal (e.g., Revise Chapter 3 & take quiz)" required>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="due_date" type="date" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Add Goal</button>
+        </div>
+    </form>
+</div>
+
+<div class="list-group shadow-sm">
+    {% for t in tasks %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <span class="badge bg-primary me-2">{{ t.topic }}</span>
+                <span class="{% if t.completed %}text-decoration-line-through text-muted{% endif %}">{{ t.task }}</span>
+                <small class="text-muted ms-2">(Due: {{ t.due_date }} . {{ t.days_left }} days left)</small>
+            </div>
+            <div class="d-flex gap-2">
+                <form action="/planner" method="post">
+                    <input type="hidden" name="action" value="toggle">
+                    <input type="hidden" name="task_id" value="{{ t.id }}">
+                    <button class="btn btn-sm {% if t.completed %}btn-secondary{% else %}btn-outline-success{% endif %}">
+                        {% if t.completed %}Undo{% else %}Done{% endif %}
+                    </button>
+                </form>
+                <form action="/planner" method="post">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="task_id" value="{{ t.id }}">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <div class="list-group-item text-muted">No study goals scheduled yet. Add one above!</div>
+    {% endfor %}
+</div>
+{% endblock %}

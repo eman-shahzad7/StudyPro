@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Welcome back, {{ username }}</h2>
+    <a href="/create" class="btn btn-primary">+ Simplify New Notes</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <small class="text-muted">Saved Notes</small>
+            <h3 class="fw-bold mb-0">{{ notes|length }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <small class="text-muted">Flashcard Mastery</small>
+            <h3 class="fw-bold mb-1">{{ mastery_pct }}% ({{ mastered_cards }})/{{ total_cards }}</h3>
+            <progress class="w-100" value="{{ mastery_pct }}" max="100"></progress>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <small class="text-muted">Upcoming Study Tasks</small>
+            <h3 class="fw-bold mb-0">{{ tasks|length }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card p-3 shadow-sm">
+            <h5 class="fw-bold mb-3">Your Simplified Notes</h5>
+            {% if notes %}
+                <div class="list-group list-group-flush">
+                    {% for note in notes %}
+                        <a href="/notes/{{ note.id }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-primary me-2">{{ note.topic }}</span>
+                                <strong>{{ note.title }}</strong>
+                            </div>
+                            <small class="text-muted text-capitalize">{{ note.style_used }}</small>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No notes yet. Click <strong>+ Simplify New Notes</strong> to start!</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-3 shadow-sm mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="fw-bold mb-0">Study Planner</h5>
+                <a href="/planner" class="small">View All</a>
+            </div>
+            {% if tasks %}
+                <ul class="list-group list-group-flush">
+                    {% for t in tasks %}
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span><strong>[{{ t.topic }}]</strong> {{ t.task }}</span>
+                            <small class="text-muted">{{ t.due_date }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted small mb-0">All caught up on study tasks!</p>
+            {% endif %}
+        </div>
+        <div class="card p-3 shadow-sm">
+            <h5 class="fw-bold mb-2">Recent quiz Scores</h5>
+            {% if quizzes %}
+                <ul class="list-group list-group-flush">
+                    {% for q in quizzes %}
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span>{{ q.topic }}</span>
+                            <span class="badge bg-info text-dark">{{ q.score }} / {{ q.total }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted small mb-0">Take a <a href="/quiz">Practice Quiz</a> to track progress.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

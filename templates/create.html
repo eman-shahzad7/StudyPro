@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Simplify Notes{% endblock %}
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-log-8">
+        <div class="card p-4 shadow-sm">
+            <h2 class="fw-bold mb-3">Turn Boring Notes into Easy English</h2>
+            <form action="/create" method="post">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Topic / Subject</label>
+                        <input class="form-control" name="topic" placeholder="e.g., Biology, Economics, Python" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Note Title</label>
+                        <input class="form-control" name="title" placeholder="e.g., Chapter 4: Cell Energy" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Preferred English Style</label>
+                    <select class="form-select" name="style">
+                        <option value="simple" {% if default_style == 'simple' %}selected{% endif %}>Super Simple (short 1-idea sentences)</option>
+                        <option value="casual" {% if default_style == 'casual' %}selected{% endif %}>Everyday Casual English</option>
+                        <option value="bullets" {% if default_style == 'bullets' %}selected{% endif %}>Cheat-Sheet Bullets</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Paste Your Notes</label>
+                    <textarea class="form-control" name="original_text" rows="7" placeholder="Paste the textbook paragraphs or lecture notes here..." required></textarea>
+                </div>
+                <button class="btn btn-primary btn-lg w-100" type="submit">Simplify & Generate flashcards</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

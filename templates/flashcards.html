@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}Flashcards{% endblock %}
+{% block main %}
+<h2 class="fw-bold mb-3">Personalized Flashcards</h2>
+
+<div class="card p-3 shadow-sm mb-4">
+    <h5 class="fw-bold mb-3">Add Custom Flashcards</h5>
+    <form action="/flashcards" method="post" class="row g-2">
+        <input type="hidden" name="action" value="add">
+        <div class="col-md-3">
+            <input class="form-control" name="topic" placeholder="Topic (e.g., History)" required>
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" name="front" placeholder="Front (Question / Term)" required>
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="back" placeholder="Back (Easy Answer)" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Add Card</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    {% for card in cards %}
+        <div class="col-md-4">
+            <div class="flip-card mb-2" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front card shadow-sm">
+                        <div>
+                            <span class="badge bg-secondary mb-2">{{ card.topic }}</span>
+                            <p class="fw-bold mb-0">{{ card.front }}</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back card shadow-sm bg-primary text-white">
+                        <p class="mb-0">{{ card.back }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <form action="/flashcards" method="post" class="flex-grow-1">
+                    <input type="hidden" name="action" value="toggle_master">
+                    <input type="hidden" name="card_id" value="{{ card.id }}">
+                    <button class="btn btn-sm w-100 {% if card.mastered %}btn-success{% else %}btn-outline-success{% endif %}">
+                        {% if card.mastered %}Mastered{% else %}Mark Mastered{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

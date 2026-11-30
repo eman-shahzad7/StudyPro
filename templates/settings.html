@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Settingd{% endblock %}
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+            <h2 class="fw-bold mb-3">Personalize StudyPro</h2>
+            <form action="/settings" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Appearance Theme</label>
+                    <select class="form-select" name="theme">
+                        <option value="light" {% if user.theme == 'light' %}selected{% endif %}>Light Mode</option>
+                        <option value="dark" {% if user.theme == 'dark' %}selected{% endif %}>Dark Mode</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Default Preferred English Style</label>
+                    <select class="form-select" name="preferred_style">
+                        <option value="simple" {% if user.preferred_style == 'simple' %}selected{% endif %}>Super Simple (Short 1-idea sentences)</option>
+                        <option value="casual" {% if user.preferred_style == 'casual' %}selected{% endif %}>Everyday Casual English</option>
+                        <option value="bullets" {% if user.preferred_style == 'bullets' %}selected{% endif %}>Cheat-Sheet Bullets</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Save Preferences</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
